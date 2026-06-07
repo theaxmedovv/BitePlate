@@ -1,0 +1,48 @@
+classDiagram
+    class SubjectInterface {
+        <<interface>>
+        +attach(observer: ObserverInterface) void
+        +detach(observer: ObserverInterface) void
+        +notifyObservers(eventType: string, data: array) void
+    }
+
+    class ObserverInterface {
+        <<interface>>
+        +update(eventType: string, data: array) void
+    }
+
+    class OrderSubject {
+        -observers: ObserverInterface[]
+        +attach(observer: ObserverInterface) void
+        +detach(observer: ObserverInterface) void
+        +notifyObservers(eventType: string, data: array) void
+    }
+
+    class WaiterNotifier {
+        +update(eventType: string, data: array) void
+    }
+
+    class ManagerDashboard {
+        +update(eventType: string, data: array) void
+    }
+
+    class KitchenDisplay {
+        +update(eventType: string, data: array) void
+    }
+
+    class BpNotification {
+        +type: string
+        +message: string
+        +recipient_role: string
+        +order_id: int
+        +create(data: array) void
+    }
+
+    SubjectInterface <|.. OrderSubject : implements
+    ObserverInterface <|.. WaiterNotifier : implements
+    ObserverInterface <|.. ManagerDashboard : implements
+    ObserverInterface <|.. KitchenDisplay : implements
+    OrderSubject o-- ObserverInterface : observers
+    WaiterNotifier ..> BpNotification : creates
+    ManagerDashboard ..> BpNotification : creates
+    KitchenDisplay ..> BpNotification : creates
